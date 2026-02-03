@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Countdown Timer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #0b1224, #0f2a44);
+    color: #ffffff;
+    text-align: center;
+  }
+
+  .container {
+    padding: 40px 20px;
+  }
+
+  h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .subtext {
+    color: #5fd3ff;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+  }
+
+  .timer {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .box {
+    background: rgba(255,255,255,0.05);
+    border-radius: 14px;
+    padding: 20px;
+    width: 110px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .number {
+    font-size: 48px;
+    font-weight: 700;
+  }
+
+  .days { color: #ff6b6b; }
+  .hours { color: #ffd166; }
+  .minutes { color: #4dd6ff; }
+  .seconds { color: #f59cff; }
+
+  .label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    margin-top: 6px;
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 28px; }
+    .box { width: 90px; }
+    .number { font-size: 40px; }
+  }
+</style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Counting Down To</h1>
+    <div class="subtext">FEBRUARY 7, 2026 • 10:00 AM</div>
+
+    <div class="timer">
+      <div class="box">
+        <div id="days" class="number days">0</div>
+        <div class="label">DAYS</div>
+      </div>
+      <div class="box">
+        <div id="hours" class="number hours">0</div>
+        <div class="label">HOURS</div>
+      </div>
+      <div class="box">
+        <div id="minutes" class="number minutes">0</div>
+        <div class="label">MINUTES</div>
+      </div>
+      <div class="box">
+        <div id="seconds" class="number seconds">0</div>
+        <div class="label">SECONDS</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const targetDate = new Date("February 7, 2026 10:00:00").getTime();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance < 0) {
+      document.querySelector(".timer").innerHTML = "We're live!";
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
